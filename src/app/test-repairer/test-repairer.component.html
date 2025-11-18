@@ -1,0 +1,115 @@
+<div style="padding: 20px; font-family: Arial;">
+  <h2>🔧 Test API Trouvezunreparateur.be</h2>
+
+  <!-- TEST 1: Marques -->
+  <div style="margin-bottom: 30px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+    <h3>Test 1: Récupérer les marques</h3>
+    <button (click)="testGetBrands()"
+      style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Tester getBrands()
+    </button>
+    <div *ngIf="brandsResult" style="margin-top: 10px;">
+      <strong>✅ Résultat:</strong> {{ brandsResult.length }} marques trouvées
+      <div style="max-height: 100px; overflow-y: auto; background: white; padding: 10px; margin-top: 5px;">
+        {{ brandsResult.join(', ') }}
+      </div>
+    </div>
+    <div *ngIf="brandsError" style="margin-top: 10px; color: red;">
+      ❌ Erreur: {{ brandsError }}
+    </div>
+  </div>
+
+  <!-- TEST 2: Villes -->
+  <div style="margin-bottom: 30px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+    <h3>Test 2: Récupérer une ville</h3>
+    <input [(ngModel)]="testPostalCode" placeholder="Code postal (ex: 6000)"
+      style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
+    <button (click)="testGetCity()"
+      style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Tester getCitiesByPostalCode()
+    </button>
+    <div *ngIf="cityResult" style="margin-top: 10px; background: white; padding: 10px;">
+      <strong>✅ Ville trouvée:</strong><br>
+      Nom: {{ cityResult.names.FRA }}<br>
+      Coordonnées: {{ cityResult.coordinates.latitude }}, {{ cityResult.coordinates.longitude }}
+    </div>
+    <div *ngIf="cityError" style="margin-top: 10px; color: red;">
+      ❌ Erreur: {{ cityError }}
+    </div>
+  </div>
+
+  <!-- TEST 3: Garages -->
+  <div style="margin-bottom: 30px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+    <h3>Test 3: Rechercher des garages</h3>
+    <div style="margin-bottom: 10px;">
+      <!-- <select [(ngModel)]="testBrand" 
+                  style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px; width: 200px;">
+            <option value="">-- Choisir une marque --</option>
+            <option value="PEUGEOT">PEUGEOT</option>
+            <option value="RENAULT">RENAULT</option>
+            <option value="VOLKSWAGEN">VOLKSWAGEN</option>
+            <option value="TOYOTA">TOYOTA</option>
+            <option value="MERCEDES">MERCEDES</option>
+          </select> -->
+      <select [(ngModel)]="testBrand"
+        style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px; width: 200px;">
+
+        <option value="">-- Choisir une marque --</option>
+
+        <option *ngFor="let brand of brandsResult" [value]="brand">
+          {{ brand }}
+        </option>
+
+      </select>
+
+      <input [(ngModel)]="testPostalCodeGarage" placeholder="Code postal (ex: 6000)"
+        style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
+      <button (click)="testFindRepairers()" [disabled]="!testBrand || !testPostalCodeGarage"
+        style="padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">
+        Tester findRepairersByPostalCode()
+      </button>
+    </div>
+
+    <div *ngIf="loadingGarages" style="margin-top: 10px;">
+      ⏳ Recherche en cours...
+    </div>
+
+    <div *ngIf="garagesResult && garagesResult.length > 0"
+      style="margin-top: 10px; background: white; padding: 10px; max-height: 300px; overflow-y: auto;">
+      <strong>✅ {{ garagesResult.length }} garage(s) trouvé(s):</strong>
+      <div *ngFor="let garage of garagesResult" style="border-bottom: 1px solid #eee; padding: 10px 0;">
+        <strong>{{ garage.name }}</strong> ({{ garage.type }})<br>
+        📍 {{ garage.address.streetFr }} {{ garage.address.houseNumber }},
+        {{ garage.address.postalCode }} {{ garage.address.cityFr }}<br>
+        📞 {{ garage.contactDetails.telephoneNumber }}
+      </div>
+    </div>
+
+    <div *ngIf="garagesResult && garagesResult.length === 0" style="margin-top: 10px; color: orange;">
+      ⚠️ Aucun garage trouvé
+    </div>
+
+    <div *ngIf="garagesError" style="margin-top: 10px; color: red;">
+      ❌ Erreur: {{ garagesError }}
+    </div>
+  </div>
+
+  <!-- DIAGNOSTIC CORS -->
+  <div style="padding: 15px; background: #fff3cd; border-radius: 5px; border-left: 4px solid #ffc107;">
+    <h4>💡 Diagnostic CORS</h4>
+    <p><strong>Comment savoir si vous avez un problème CORS:</strong></p>
+    <ol>
+      <li>Ouvrez la Console du navigateur (F12 > Console)</li>
+      <li>Cliquez sur un des boutons de test ci-dessus</li>
+      <li>Si vous voyez un message contenant "CORS policy" ou "Access-Control-Allow-Origin",
+        alors vous avez besoin d'un proxy</li>
+      <li>Si vous voyez les données s'afficher, tout fonctionne directement ✅</li>
+    </ol>
+
+    <p style="margin-top: 15px;"><strong>Si CORS bloque:</strong></p>
+    <ul>
+      <li><strong>Solution rapide (dev):</strong> Utilisez le proxy Angular (voir instructions dans le service)</li>
+      <li><strong>Solution production:</strong> Créez un backend qui fait les requêtes à votre place</li>
+    </ul>
+  </div>
+</div>

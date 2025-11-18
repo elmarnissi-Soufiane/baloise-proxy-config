@@ -1,0 +1,8 @@
+{
+    "/api": {
+        "target": "https://www.trouvezunreparateur.be",
+        "secure": true,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    }
+}

@@ -1,0 +1,52 @@
+<div style="padding: 20px; font-family: Arial;">
+
+  <h2>🔧 Recherche de garages</h2>
+
+  <!-- Formulaire -->
+  <div style="margin-bottom: 20px;">
+    <input [(ngModel)]="brand" placeholder="Marque (ex: PEUGEOT)"
+      style="padding: 8px; margin-right: 10px; border: 1px solid #ccc; border-radius: 4px;">
+
+    <input [(ngModel)]="postalCode" placeholder="Code postal (ex: 6000)"
+      style="padding: 8px; margin-right: 10px; border: 1px solid #ccc; border-radius: 4px;">
+
+    <button (click)="searchGarages()" [disabled]="!brand || !postalCode"
+      style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px;">
+      Rechercher
+    </button>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading" style="color: #777;">
+    ⏳ Recherche en cours...
+  </div>
+
+  <!-- Résultat -->
+  <div *ngIf="garages && garages.length > 0">
+
+    <label><strong>Garages trouvés :</strong></label>
+
+    <select [(ngModel)]="selectedGarage"
+      style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; margin-top: 10px;">
+      <option *ngFor="let g of garages" [value]="g.name">
+        {{ g.name }} - {{ g.address.cityFr }}
+      </option>
+    </select>
+
+    <div style="margin-top: 15px;">
+      <strong>Garage sélectionné :</strong> {{ selectedGarage }}
+    </div>
+
+  </div>
+
+  <!-- Aucun résultat -->
+  <div *ngIf="garages && garages.length === 0" style="color: orange; margin-top: 10px;">
+    ⚠️ Aucun garage trouvé
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="error" style="color: red; margin-top: 10px;">
+    ❌ {{ error }}
+  </div>
+
+</div>

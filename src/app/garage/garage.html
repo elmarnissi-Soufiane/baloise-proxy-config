@@ -1,0 +1,80 @@
+<div class="container mt-4">
+  <h3>🔧 Recherche de Garages Agréés</h3>
+
+  <div class="search-form">
+    <div class="mb-3">
+      <label class="form-label">🚗 Marque du véhicule</label>
+      <input [(ngModel)]="brand" placeholder="Ex: PEUGEOT, RENAULT, BMW..." class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">📮 Code postal</label>
+      <input [(ngModel)]="postalCode" placeholder="Ex: 6040, 1400, 7100..." class="form-control" />
+    </div>
+
+    <button class="btn btn-primary mb-3" (click)="search()" [disabled]="loading">
+      <span *ngIf="!loading">🔍 Rechercher un garage</span>
+      <span *ngIf="loading">⏳ Recherche en cours...</span>
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-section">
+    <i class="fa fa-spinner fa-spin"></i>
+    <span>Recherche des garages près de chez vous...</span>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    ❌ {{ errorMessage }}
+  </div>
+
+  <!-- Dropdownlist des garages -->
+  <div *ngIf="garages.length > 0" class="results-section">
+    <label class="form-label">🏁 Garages trouvés ({{ garages.length }})</label>
+    <select class="form-select" (change)="onGarageSelect($event)">
+      <option *ngFor="let g of garages" [value]="g.id">
+        {{ g.name }} - {{ g.address.postalCode }} {{ g.address.cityFr }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Détails du garage sélectionné -->
+  <div *ngIf="selectedGarage" class="garage-details">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">
+          {{ selectedGarage.name }}
+          <span *ngIf="selectedGarage.promoted" class="promoted-badge">⭐ Premium</span>
+        </h5>
+
+        <div class="garage-info">
+          <p class="card-text">
+            <strong>📍 Adresse :</strong><br>
+            {{ selectedGarage.address.streetFr }}<br>
+            {{ selectedGarage.address.postalCode }} {{ selectedGarage.address.cityFr }}
+          </p>
+
+          <p class="card-text">
+            <strong>📞 Téléphone :</strong>
+            {{ selectedGarage.contactDetails.telephoneNumber }}
+          </p>
+
+          <p class="card-text" *ngIf="selectedGarage.contactDetails.email">
+            <strong>✉️ Email :</strong>
+            {{ selectedGarage.contactDetails.email }}
+          </p>
+
+          <p class="card-text" *ngIf="selectedGarage.contactDetails.website">
+            <strong>🌐 Site web :</strong>
+            <a [href]="selectedGarage.contactDetails.website" target="_blank" class="website-link">
+              {{ selectedGarage.contactDetails.website }}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && garages.length === 0 && brand && postalCode && !errorMessage" class="alert alert-info">
+    ℹ️ Aucun garage trouvé pour "<strong>{{ brand }}</strong>" dans la zone "<strong>{{ postalCode }}</strong>"
+  </div>
+</div>
